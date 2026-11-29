@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.11.0] - 2026-11-29
+
+### Added
+
+- Help command MCP tool table now includes `search_page_content`, `manage_redirects`, and `upload_documents`
+- Main `landingrabbit` skill now tells Claude to ask which workspace to use when a connection covers several workspaces
+- Page format skill now documents `mediaGrid` sections with `media-grid`, `media-mosaic`, `media-carousel`, and `media-expand` layouts
+- Page format skill now documents nested `[boxes]` cards in every collection layout, phone images, and whole-phrase icon matching
+- README now documents media grid sections, page content search, redirects, phone images, section background images and videos, social images, homepage publishing, and media imports from links or chat files
+- README now documents document uploads for page links, page address changes that leave a redirect, collections replaced by a redirect, and connections that cover several workspaces
+
+### Changed
+
+- Main `landingrabbit` skill now mentions page content search, phone images, section backgrounds, social images, redirects, page addresses, and uploaded documents in its workflows
+- Help command MCP tool table now describes `set_page_publish_state` as publish, unpublish, or move a page
+
 ## [2.10.0] - 2026-10-22
 
 ### Added
@@ -192,7 +208,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[unreleased]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.10.0...HEAD
+[unreleased]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.11.0...HEAD
+[2.11.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.10.0...v2.11.0
 [2.10.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.9.0...v2.10.0
 [2.9.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.8.0...v2.9.0
 [2.8.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.7.0...v2.8.0

@@ -39,6 +39,7 @@ If MCP tools are available, also output this table:
 │ migrate_blog_content           │ Import blog posts into LandingRabbit       │
 │ replace_links                  │ Bulk replace URLs across pages             │
 │ list_workspace_pages           │ List all published and drafts              │
+│ search_page_content            │ Find what your pages say about a topic     │
 │ export_pages_csv               │ Export all pages to a CSV file             │
 │ send_meeting_transcripts       │ Find content gaps from meeting transcripts │
 │ meeting_gaps                   │ List open cards on the Meetings page       │
@@ -49,14 +50,16 @@ If MCP tools are available, also output this table:
 │ update_page_metadata           │ Batch update page SEO metadata             │
 │ manage_tags                    │ List, create, or delete workspace tags     │
 │ manage_categories              │ List, create, or delete categories         │
+│ manage_redirects               │ List, create, or delete site redirects     │
 │ get_page_content               │ Read a page's sections before editing      │
 │ edit_page_content              │ Edit sections and page content             │
 │ edit_page_styles               │ Edit visual styles and layouts             │
 │ design_section                 │ Preview design options for a section       │
 │ manage_templates               │ Plan designs, manage templates and styles  │
 │ custom_design                  │ Design a custom section layout             │
-│ set_page_publish_state         │ Publish or unpublish a page                │
+│ set_page_publish_state         │ Publish, unpublish, or move a page         │
 │ edit_page_images               │ Upload, search, and place images           │
+│ upload_documents               │ Add documents that pages can link to       │
 │ search_icons                   │ Find icons for section content             │
 │ orchestrator_chat              │ Choose the right tool for page edits       │
 └────────────────────────────────┴────────────────────────────────────────────┘

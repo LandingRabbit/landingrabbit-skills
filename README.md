@@ -27,6 +27,7 @@ AI skills for formatting landing page copy into [LandingRabbit](https://landingr
 | `cta`          | Focused conversion sections                            |
 | `custom`       | Free-form mixed content (about us, narratives, embeds) |
 | `feed`         | Dynamic post lists from a workspace collection          |
+| `mediaGrid`    | Photo or video tiles with short text and a button      |
 
 ### Content fields
 
@@ -41,7 +42,7 @@ Sections use markdown-native structure:
 - Images: `![Alt](url)`
 - Embeds: fenced `html` blocks
 - Styled bullets: `✅`, `✓`, `☑`, `❌`, `✗`, `⭐`, `→`, `➡️`, `-`, `*`, `•`, or `:icon:` prefixes
-- Nested boxes/testimonials: `[boxes]` and `[testimonial]` where supported
+- Nested boxes/testimonials: `[boxes]` in hero, cta, and any collection item, `[testimonial]` where supported
 - Bottom CTAs: `[bottomCtas]` or `[bottomCta]` for feed
 
 ### Layout options
@@ -61,6 +62,7 @@ pricing       → pricingSwitch; style
 faq           → sectionHeaderPosition; style
 trustedBy     → logosScroll; logosScrollSpeed; style
 feed          → boxes, boxes-text, alternate; collection; itemCount; showDescription; showTimestamp; readMoreText
+mediaGrid     → media-grid, media-mosaic, media-carousel, media-expand; textVisibility; autoplay; logosScroll; logosScrollSpeed; sectionHeaderPosition; style
 ```
 
 ## Install
@@ -167,7 +169,9 @@ Run `/landingrabbit:landingrabbit` to get started. It checks your MCP connection
 
 With the MCP server connected, Claude can create a new page from your ideas, notes, or a meeting transcript. Claude can also convert finished copy into a page, and it can read the LandingRabbit page format guide over MCP, so copy drafted in chat imports without loss.
 
-Claude can also inspect workspace pages, look up a specific page by slug, update SEO metadata, read a page's current sections, edit existing page content, manage tags and categories, manage page images (upload, search, and place), turn an image slot into a gallery of images and videos with an optional auto-loop, and find icons from the built-in icon library directly from chat. On publish, Claude can place a page in a collection or move it to the site root.
+Claude can also inspect workspace pages, look up a specific page by slug, update SEO metadata, read a page's current sections, edit existing page content, manage tags and categories, manage page images (upload, search, and place), turn an image slot into a gallery of images and videos with an optional auto-loop, give a slot a separate image for phones, put a background image or video behind a section or the footer, and find icons from the built-in icon library directly from chat. On publish, Claude can place a page in a collection, move it to the site root or to a new address, or republish the homepage. When a live page moves, its old address redirects to the new one. Claude can also set the social image shown when a page is shared, import images and videos from public links, and hand you a one-time upload link for files attached in chat. Documents attached in chat, such as PDF, Word, Excel, or PowerPoint files, go through a separate one-time upload link, so a button or link on a page can offer them.
+
+Claude can search what your pages say: every mention of a word or phrase, or every section about a topic, across published pages, drafts, navigation, and footer. It can then fix the exact fields it found and publish without overwriting newer work. Claude can also list, create, and delete the redirects of your live site, for example after a site migration. After you confirm, a redirect can also replace a published collection, and the pages of that collection stay as drafts.
 
 For content review, Claude can export every page to a CSV file, or send a meeting transcript for content-gap analysis. The analysis runs in the background and its recommendations appear on the Meetings page in LandingRabbit.
 
@@ -185,9 +189,11 @@ When a section needs a layout that isn't available out of the box, Claude can bu
 
 In some multi-locale workspaces, Claude may ask you to detach inherited styles before applying locale-specific brand style changes.
 
+One MCP connection can cover several workspaces. You choose them when you authorize the connection, and Claude asks which workspace to use before it acts.
+
 Agencies can authorize the MCP server for **My brands** instead of a workspace. That connection offers two tools: list your brands, and edit a brand's design, including colors, fonts, buttons, spacing, section layouts, and custom section Styles. A brand-wide change shows as a preview on the brand page and is saved after you approve it.
 
-To format existing copy into LandingRabbit-ready markdown, use `/landingrabbit:page-format`. Give it your landing page copy — headlines, descriptions, CTAs, testimonials, pricing, FAQ, tabs, feed sections, article content, etc. — and it returns a single markdown document ready to import. The skill preserves your content and tone.
+To format existing copy into LandingRabbit-ready markdown, use `/landingrabbit:page-format`. Give it your landing page copy — headlines, descriptions, CTAs, testimonials, pricing, FAQ, tabs, feed sections, media grids, article content, etc. — and it returns a single markdown document ready to import. The skill preserves your content and tone.
 
 Run `/landingrabbit:help` to see all available skills and MCP tools.
 

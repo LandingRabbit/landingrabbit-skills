@@ -33,6 +33,7 @@ Your task is to read user's ready landing page copy and format it into the Landi
 - Use `---` only between sections in the final answer, never inside section content blocks
 - Never invent any of the optional layout configurations. Refer to the user's instructions, and ask user's guidance when needed.
 - If the user is planning a blog post, help document, or any other page that is a standard article format, you can use a single Custom section with markdown.
+- If the page content is an article, give its Custom section `suggestedLayout: left` unless the user asks for another layout.
 - Do not output URL-only lines (e.g. `/schedule-a-call`, `https://...`) as normal copy text; keep URLs only inside markdown links `[text](url)`
 
 ## Available sections
@@ -49,6 +50,7 @@ Your task is to read user's ready landing page copy and format it into the Landi
 - `custom`: Free-form mixed content (headings, text blocks, image, embed, CTA). Typically used for sections like "About us", simple statements (e.g., H2 and text block), or a full article page content
 - `tabs`: Clickable tabs, each swapping in its own content card. For example, one tab per audience or use case.
 - `feed`: Dynamic list of posts from a workspace collection (configuration-only). Shows, for example, the latest blog posts and news articles on a homepage.
+- `mediaGrid`: Media grid. A wall of photos or videos, each tile with optional short text and a button on the image. For example, a portfolio, a place, or products people choose by looking. Not the same as `collection` boxes, where text sits below a smaller image.
 
 ## Response format for sections
 
@@ -65,16 +67,17 @@ For each section, use markdown-native structure like this:
   `[Primary CTA](url)`
   `[Secondary CTA](url)`
 - Images: `![Alt](url)`
+- Phone images: the format holds one image or video per slot. To show a different one on phones and small tablets, assign it after the page is created: `edit_page_images` `list_targets`, then `set_mobile_image` on a target whose `canHoldMobileImage` is true.
 - Embeds/forms/widgets: fenced `html` blocks
 
-In `hero`, `cta`, and `collection` (alternate layout), users can add:
+In `hero`, `cta`, and `collection`, users can add:
 
-- A grid of boxes that show, for example, company achievements or details about the service. Start with a `[boxes]` line, then one heading + paragraph per box (`###` in hero/cta, `####` inside a collection-alternate item).
+- A grid of boxes that show, for example, company achievements or details about the service. Start with a `[boxes]` line, then one heading + paragraph per box (`###` in hero/cta, `####` inside a collection item).
   - fields: `[eyebrow]: ...` (optional), title (the `###`/`####` heading), description (paragraph), CTA links (one per line)
 - A testimonial from a happy client or partner, supporting the section copy and giving it credibility. Start with a `[testimonial]` line.
   - fields: quote (first line), name, role, company
 
-(In `collection`, `[boxes]` and `[testimonial]` apply only when `suggestedLayout: alternate`.)
+(In `collection`, `[boxes]` applies in every layout; `[testimonial]` applies only when `suggestedLayout: alternate`.)
 
 Use `---` between sections.
 
@@ -168,6 +171,24 @@ Based on the user's request, you can also define optional layout configurations:
 
 ---
 
+### Media grid
+
+- `media-grid` _(default)_ - even rows of tiles
+- `media-mosaic` - a bento of small, wide, tall and large tiles
+- `media-carousel` - a row of tiles that scrolls sideways
+- `media-expand` - tall panels; the opened panel widens and shows its text
+
+Based on the user's request, you can also define optional layout configurations:
+
+- `textVisibility: hover | always` — tile text and buttons only on hover, or all the time (`media-grid`, `media-mosaic`, `media-carousel`, `media-expand`)
+- `autoplay: <seconds> | off` — open the next panel (`media-expand`) or move to the next tile (`media-carousel`) by itself
+- `logosScroll: off | right-to-left | left-to-right` — scroll the tiles in a continuous stream (`media-carousel` only)
+- `logosScrollSpeed: 5-120` — seconds per scroll loop (only when scroll is on)
+- `sectionHeaderPosition: above | left` — section header placement (`media-grid`, `media-mosaic`, `media-carousel`, `media-expand`)
+- `style: <saved style name>` — apply a named section style
+
+---
+
 ### Collection
 
 - `alternate` - narrative benefit blocks (each item: title + paragraph, alternating sides) → For example, Benefits, Value propositions, Solutions, "Why choose us", Case study examples and Customer Stories
@@ -175,7 +196,7 @@ Based on the user's request, you can also define optional layout configurations:
 - `boxes-text` - text-only feature grid, no images → For example, Use cases, Capability lists, Short feature summaries
 - `boxes-icons` - icon grid (icon handled separately from text content) → Often quick-scan feature/service highlights or how it works in a few steps (numbers as icons)
 
-When using `boxes-icons`, do NOT add item `[eyebrow]: ...` above the icon unless clearly requested in the planned copy. For each `[icon]:`, use ONE descriptive word (e.g. `[icon]: rocket`), an exact CamelCase component name that preferably contains one or two semantic words (e.g. `[icon]: IconRocket` or `[icon]: IconArrowRight`), or leave it empty (`[icon]:`) for the user to pick in the UI. Exact names and confident single-word matches resolve to real icons. If a phrase is supplied, only its first word is searched; unmatched values fall back to empty.
+When using `boxes-icons`, do NOT add item `[eyebrow]: ...` above the icon unless clearly requested in the planned copy. For each `[icon]:`, use ONE descriptive word (e.g. `[icon]: rocket`), an exact CamelCase component name that preferably contains one or two semantic words (e.g. `[icon]: IconRocket` or `[icon]: IconArrowRight`), or leave it empty (`[icon]:`) for the user to pick in the UI. Exact names and confident single-word matches resolve to real icons. If a phrase is supplied, the whole phrase is searched, then each word from the last; unmatched values fall back to empty.
 
 Based on the user's request, you can also define optional layout configurations:
 
@@ -309,7 +330,7 @@ Open with the primary promise, context, and next action.
 
 Additionally, you can add:
 
-- A grid of boxes that show, for example, company achievements or details about the service. Start with a `[boxes]` line, then one heading + paragraph per box (`###` in hero/cta, `####` inside a collection-alternate item).
+- A grid of boxes that show, for example, company achievements or details about the service. Start with a `[boxes]` line, then one heading + paragraph per box (`###` in hero/cta, `####` inside a collection item).
   - fields: `[eyebrow]: ...` (optional), title (the `###`/`####` heading), description (paragraph), CTA links (one per line)
 - A testimonial from a happy client or partner, supporting the section copy and giving it credibility. Start with a `[testimonial]` line.
   - fields: quote (first line), name, role, company
@@ -622,12 +643,15 @@ Structured content where each item pairs a heading with a description — featur
 - Image: `![Alt text](url)` (alternate and boxes layouts)
 - Embed: fenced `html` block with `<iframe>`, or an `[embed]` line for inline
 
-In the `alternate` layout only, an item can additionally contain:
+An item in any layout can additionally contain:
 
-- A `[boxes]` grid inside the item — a `[boxes]` line, then one `####` heading + paragraph per box. This is nested inside the item, not a separate collection item.
+- A `[boxes]` grid inside the item — a `[boxes]` line, then one `####` heading + paragraph per box. This is nested inside the item, not a separate collection item. The editor calls these the item's Cards; in content they are the item's `boxes`.
+
+In the `alternate` layout only, an item can also contain:
+
 - A `[testimonial]` supporting the item (quote, name, role, company).
 
-Don't use `[boxes]` or `[testimonial]` as the collection's main items — they only nest inside an alternate item.
+Don't use `[boxes]` or `[testimonial]` as the collection's main items — `[boxes]` nests inside any item, `[testimonial]` only inside an alternate item.
 
 #### Bottom CTAs
 
@@ -741,6 +765,38 @@ Convert specs into clear solution pages
 Create account-specific ABM pages from call insights
 ```
 
+#### Collection boxes with boxes inside each item
+
+- `suggestedLayout`: `boxes-text`
+
+```markdown
+## What you get in six months or less
+
+### Prospects who already know you
+
+[boxes]
+
+#### Now
+
+Prospects look you up, find little to go on, and go quiet.
+
+#### In six months
+
+You have a video to send them, so they know how you think before the first meeting.
+
+### Stay visible when you can't be present
+
+[boxes]
+
+#### Now
+
+Weeks go by without anything new to post when client reviews and meetings come up.
+
+#### In six months
+
+You have a library of video and written content to post every week.
+```
+
 ### 5) Testimonials (`type: 'testimonials'`)
 
 #### Purpose
@@ -768,7 +824,7 @@ A testimonial can also be written as a blockquote: `> quote — name, role, comp
 
 #### Bottom CTAs
 
-Rarely used. CTA links using a `[bottomCtas]` marker line render after the last item.
+Rarely used. CTA links after a `[bottomCtas]` marker line, or on their own lines after the last testimonial, render after the last item.
 
 #### Testimonials section example
 
@@ -933,7 +989,7 @@ Scale campaigns with collaboration
 - plain paragraphs (no bullet, no icon)
 - CTA links (side-specific button)
 - an image `![alt](url)` — shown in the `boxes` layout
-- an `[icon]: <one descriptive word or exact CamelCase icon name>` line — shown in the `boxes-icons` layout; use names such as `IconRocket` or `IconArrowRight`, and note that phrases search only their first word
+- an `[icon]: <one descriptive word or exact CamelCase icon name>` line — shown in the `boxes-icons` layout; use names such as `IconRocket` or `IconArrowRight`, and note that phrases search the whole phrase, then each word from the last
 
 #### Comparison section example
 
@@ -1005,7 +1061,7 @@ Link-only lines inside an answer stay in the answer.
 
 #### Bottom CTAs
 
-Rarely used. CTA links using a `[bottomCtas]` marker line render after the last item.
+Rarely used. CTA links after a `[bottomCtas]` marker line, or on their own lines after the last answer, render after the last item. A link that belongs to the last answer goes inside its text.
 
 #### Example
 
@@ -1188,6 +1244,93 @@ Insights and practical guides from our team.
 [bottomCta]
 
 [View all stories](/blog)
+```
+
+---
+
+### 13) Media grid (`type: 'mediaGrid'`)
+
+#### Purpose
+
+Show photos or videos large, each with optional short text and a button on the image. Use it when visitors choose by looking: work samples, places, products. Text-led cards with a smaller image are `collection` boxes.
+
+#### Rules
+
+- A media grid MUST begin with a `Section type: mediaGrid` line.
+- Each tile is a `###` block holding its image. Keep tile text short: a heading and at most one line.
+- A tile without an image is an empty slot for the user's photo.
+
+#### Section header fields
+
+- `eyebrow`
+- `title`
+- `subtitle`
+- `ctas`
+
+#### Item fields
+
+- the `###` heading
+- the image (`![alt](url)`) or a plain `<iframe>` for video
+- `[eyebrow]`
+- one text line
+- CTA links
+
+CTA links after a `[bottomCtas]` line become the section's bottom CTAs.
+
+#### Portfolio grid example
+
+```markdown
+Section type: mediaGrid
+suggestedLayout: media-grid
+textVisibility: hover
+
+[eyebrow]: Selected work
+
+## Brands we helped find their light
+
+### Kestrel Outdoor
+
+![Film still from the Kestrel brand film](https://example.com/kestrel.jpg)
+
+[eyebrow]: Brand film
+
+A 90-second film shot in the Lofoten islands.
+
+[Watch the film](/work/kestrel)
+
+### Lumen Coffee
+
+![Lumen Coffee packaging](https://example.com/lumen.jpg)
+
+[eyebrow]: Identity
+
+[bottomCtas]
+
+[See all work](/work)
+```
+
+#### Expanding panels with autoplay example
+
+```markdown
+Section type: mediaGrid
+suggestedLayout: media-expand
+autoplay: 6
+
+## Five places to stay this summer
+
+### Lakeside cabins
+
+![Cabins by the lake at dusk](https://example.com/lake.jpg)
+
+Wake up to the water.
+
+[See the cabins](/stay/lake)
+
+### Forest lodge
+
+![Lodge among pine trees](https://example.com/forest.jpg)
+
+Quiet rooms under the pines.
 ```
 
 # Example answers
@@ -2325,6 +2468,8 @@ Put the report's playbook into practice with project management built for on-tim
 ## Example document I — Blog article (project management tool)
 
 Section type: `custom`
+
+- `suggestedLayout`: `left`
 
 ```markdown
 # How to run a status update nobody dreads
