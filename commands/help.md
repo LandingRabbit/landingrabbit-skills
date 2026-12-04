@@ -50,6 +50,7 @@ If MCP tools are available, also output this table:
 │ update_page_metadata           │ Batch update page SEO metadata             │
 │ manage_tags                    │ List, create, or delete workspace tags     │
 │ manage_categories              │ List, create, or delete categories         │
+│ manage_collections             │ List or create collections, such as a blog │
 │ manage_redirects               │ List, create, or delete site redirects     │
 │ get_page_content               │ Read a page's sections before editing      │
 │ edit_page_content              │ Edit sections and page content             │

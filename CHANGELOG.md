@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.0] - 2026-12-04
+
+### Added
+
+- Help command MCP tool table now includes `manage_collections`
+- Page format skill now documents `[faq]`, `[boxes]`, `[testimonials]`, and `[steps]` lists in custom sections
+- README now documents creating collections, page card text in collection lists and Feed sections, lists in custom sections and blog imports, the article or landing page choice and the 70,000-character limit for finished copy, and two-section design plans
+
+### Changed
+
+- Main `landingrabbit` skill now mentions page card text in collection lists
+- README MCP server summary now names collections
+
 ## [2.11.1] - 2026-11-30
 
 ### Added
@@ -215,7 +228,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[unreleased]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.11.1...HEAD
+[unreleased]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.12.0...HEAD
+[2.12.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.11.1...v2.12.0
 [2.11.1]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.11.0...v2.11.1
 [2.11.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.10.0...v2.11.0
 [2.10.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.9.0...v2.10.0

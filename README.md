@@ -9,7 +9,7 @@ AI skills for formatting landing page copy into [LandingRabbit](https://landingr
 | `landingrabbit` (skill)  | Main entry point — guides you through creating, editing, or managing pages           |
 | `page-format` (skill)    | Converts landing page copy into structured markdown that LandingRabbit can parse     |
 | `help` (command)         | Lists all available skills and MCP tools with connection status                      |
-| LandingRabbit MCP server | Connects to the LandingRabbit API via OAuth so Claude can manage pages, templates, styles, custom layouts, tags, and categories directly |
+| LandingRabbit MCP server | Connects to the LandingRabbit API via OAuth so Claude can manage pages, templates, styles, custom layouts, tags, categories, and collections directly |
 
 ### Supported section types
 
@@ -43,6 +43,7 @@ Sections use markdown-native structure:
 - Embeds: fenced `html` blocks
 - Styled bullets: `✅`, `✓`, `☑`, `❌`, `✗`, `⭐`, `→`, `➡️`, `-`, `*`, `•`, or `:icon:` prefixes
 - Nested boxes/testimonials: `[boxes]` in hero, cta, and any collection item, `[testimonial]` where supported
+- Lists in custom sections: `[faq]`, `[boxes]`, `[testimonials]`, and `[steps]` blocks
 - Bottom CTAs: `[bottomCtas]` or `[bottomCta]` for feed
 
 ### Layout options
@@ -167,13 +168,13 @@ Select `landingrabbit` from the list, then remove the marketplace source:
 
 Run `/landingrabbit:landingrabbit` to get started. It checks your MCP connection and walks you through what you can do.
 
-With the MCP server connected, Claude can create a new page from your ideas, notes, or a meeting transcript. Claude can also convert finished copy into a page, and it can read the LandingRabbit page format guide over MCP, so copy drafted in chat imports without loss.
+With the MCP server connected, Claude can create a new page from your ideas, notes, or a meeting transcript. Claude can also convert finished copy into a page, and it can read the LandingRabbit page format guide over MCP, so copy drafted in chat imports without loss. Claude treats finished copy as an article or a landing page, and it asks you when the copy could be either. Finished copy can have up to 70,000 characters. Claude adds longer copy to the page in parts.
 
-Claude can also inspect workspace pages, look up a specific page by slug, update SEO metadata, read a page's current sections, edit existing page content, manage tags and categories, manage page images (upload, search, and place), turn an image slot into a gallery of images and videos with an optional auto-loop, give a slot a separate image for phones, put a background image or video behind a section or the footer, and find icons from the built-in icon library directly from chat. On publish, Claude can place a page in a collection, move it to the site root or to a new address, or republish the homepage. When a live page moves, its old address redirects to the new one. Claude can also set the social image shown when a page is shared, import images and videos from public links, and hand you a one-time upload link for files attached in chat. Documents attached in chat, such as PDF, Word, Excel, or PowerPoint files, go through a separate one-time upload link, so a button or link on a page can offer them. Pages without their own social image use the site's default social image when you set one in Site settings.
+Claude can also inspect workspace pages, look up a specific page by slug, update SEO metadata, read a page's current sections, edit existing page content, manage tags and categories, list and create collections such as a blog, manage page images (upload, search, and place), turn an image slot into a gallery of images and videos with an optional auto-loop, give a slot a separate image for phones, put a background image or video behind a section or the footer, and find icons from the built-in icon library directly from chat. On publish, Claude can place a page in a collection, move it to the site root or to a new address, or republish the homepage. When a live page moves, its old address redirects to the new one. Claude can also set the social image shown when a page is shared, import images and videos from public links, and hand you a one-time upload link for files attached in chat. Documents attached in chat, such as PDF, Word, Excel, or PowerPoint files, go through a separate one-time upload link, so a button or link on a page can offer them. Pages without their own social image use the site's default social image when you set one in Site settings. Claude can also give a page's card in collection lists and Feed sections a title and description that differ from the page's own.
 
 Claude can search what your pages say: every mention of a word or phrase, or every section about a topic, across published pages, drafts, navigation, and footer. It can then fix the exact fields it found and publish without overwriting newer work. Claude can also list, create, and delete the redirects of your live site, for example after a site migration. After you confirm, a redirect can also replace a published collection, and the pages of that collection stay as drafts.
 
-When you move a blog from another platform, such as WordPress, Ghost, or Webflow, Claude can import the posts you exported. Each post becomes a draft or a published page. Its items keep their source order: headings, lists, tables, images, embeds, code blocks, eyebrows, bylines, button rows, logos, and highlighted boxes. Claude uploads each image once and saves its alt text as the image description in the media library. That alt text replaces the description that the same image already has.
+When you move a blog from another platform, such as WordPress, Ghost, or Webflow, Claude can import the posts you exported. Each post becomes a draft or a published page. Its items keep their source order: headings, lists, tables, images, embeds, code blocks, eyebrows, bylines, button rows, logos, and highlighted boxes. A post can also hold `[faq]`, `[boxes]`, `[testimonials]`, and `[steps]` blocks in the page format, and each block becomes one list. Claude uploads each image once and saves its alt text as the image description in the media library. That alt text replaces the description that the same image already has.
 
 For content review, Claude can export every page to a CSV file, or send a meeting transcript for content-gap analysis. The analysis runs in the background and its recommendations appear on the Meetings page in LandingRabbit.
 
@@ -185,7 +186,7 @@ When a section should look better but the exact change is not decided yet, Claud
 
 Claude can also list a page's versions and edit one specific version instead of the default edit target.
 
-Claude can also manage section style templates through MCP: plan how to recreate a described or pictured design with stock section layouts, inspect the active template/brand/base layers for a layout, create or update section templates, mark a template as the default for its layout, delete a template on explicit request, and update brand styles for an entire section group.
+Claude can also manage section style templates through MCP: plan how to recreate a described or pictured design with stock section layouts, inspect the active template/brand/base layers for a layout, create or update section templates, mark a template as the default for its layout, delete a template on explicit request, and update brand styles for an entire section group. When one section cannot hold a design, Claude can plan two sections, one above the other, and build them after you agree.
 
 When a section needs a layout that isn't available out of the box, Claude can build a fully custom section design through MCP: start from a placeholder-based starter layout, save or update the custom layout for a section, and revert back to standard rendering — all while keeping chosen parts of the section editable in the editor.
 

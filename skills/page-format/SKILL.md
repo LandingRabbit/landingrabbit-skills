@@ -47,7 +47,7 @@ Your task is to read user's ready landing page copy and format it into the Landi
 - `comparison`: Before/after or current/future contrast comparison. For example, showing how the customer felt before and after purchasing the service.
 - `faq`: Question-and-answer section to handle objections.
 - `cta`: Focused conversion section, often near the end, but sometimes in between the page content as well.
-- `custom`: Free-form mixed content (headings, text blocks, image, embed, CTA). Typically used for sections like "About us", simple statements (e.g., H2 and text block), or a full article page content
+- `custom`: Free-form mixed content (headings, text blocks, image, embed, CTA, question lists, boxes, quotes, steps). Typically used for sections like "About us", simple statements (e.g., H2 and text block), or a full article page content
 - `tabs`: Clickable tabs, each swapping in its own content card. For example, one tab per audience or use case.
 - `feed`: Dynamic list of posts from a workspace collection (configuration-only). Shows, for example, the latest blog posts and news articles on a homepage.
 - `mediaGrid`: Media grid. A wall of photos or videos, each tile with optional short text and a button on the image. For example, a portfolio, a place, or products people choose by looking. Not the same as `collection` boxes, where text sits below a smaller image.
@@ -1143,11 +1143,17 @@ Free-form prose that doesn't fit a structured type — "About us", "Our story", 
 - `blockquote`: Markdown `>` quote
 - `code`: fenced code block shown as-is. Tag it with the actual language (`html`, `css`, `javascript`, `typescript`, `json`, `bash`) to syntax-highlight it. For plain text or anything that isn't one of those languages, label the fence with a phrase like `code block text` so a human reading the markdown recognizes it as a code block; it renders as plain monospace. A fenced `<iframe>` renders instead — see Embed.
 - `highlight`: callout box — wrap inner lines in `[highlight]` … `[/highlight]` (eyebrow, `##`/`###`, text, smallprint, CTA links; no nested image)
+- `faq`: question list — wrap in `[faq]` … `[/faq]`, each question a `###` line followed by its answer
+- `boxes`: box grid — wrap in `[boxes]` … `[/boxes]`, each box a `###` title, text, an optional image or `<iframe>` block before it, optional button links. A box with no title has a `[box]` line in place of the `###` line, after its image or `<iframe>` block
+- `testimonials`: quote list — wrap in `[testimonials]` … `[/testimonials]`, each `> quote` followed by `name: …`, `position: …` and `organization: …` lines (each value as written, commas included; leave it empty when unknown), then an optional `![Author: Name](url)` profile photo and an optional image or `<iframe>` block as its media. A `> quote — Name, Position, Organization` line also works when no field holds a comma.
+- `steps`: numbered process — wrap in `[steps]` … `[/steps]`, each step a `###` title and text
 - `table`: Markdown pipe table (first row is the header)
 - `cta`
 - `author-date`: byline, e.g. `By Jane Smith · Apr 27, 2026`
 - Image: `![Alt text](url)`
 - Embed: fenced `html` block with `<iframe>`, or a plain YouTube/Vimeo URL
+
+Inside `[boxes]` and `[testimonials]`, a `[Video: Name](url)` line is dropped on import, a gallery comes back as its first image, and phone versions and media settings aren't written.
 
 #### Custom section example
 
@@ -2509,6 +2515,19 @@ If your update regularly runs long, the work isn't visible enough between meetin
 Decisions made in the room are worthless if they live only in the room. Capture three things for every action item as you go:
 
 A good status update doesn't just report the past — it sets up the week ahead.
+
+## Common questions
+
+[faq]
+
+### How long should a status update take?
+
+Fifteen minutes, when progress is visible between meetings.
+
+### Who should run it?
+
+Rotate the facilitator so the whole team owns the format.
+[/faq]
 ```
 
 ---
