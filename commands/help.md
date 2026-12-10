@@ -47,6 +47,8 @@ If MCP tools are available, also output this table:
 │ start_meeting_gap_action       │ Record the page that answers a card        │
 │ dismiss_meeting_gap            │ Dismiss a Meetings card for good           │
 │ content_gaps                   │ Find winnable search topics and page ideas │
+│ site_analytics                 │ Read site traffic and visitor numbers      │
+│ page_insights                  │ See what to fix on pages, based on traffic │
 │ update_page_metadata           │ Batch update page SEO metadata             │
 │ manage_tags                    │ List, create, or delete workspace tags     │
 │ manage_categories              │ List, create, or delete categories         │
@@ -65,6 +67,8 @@ If MCP tools are available, also output this table:
 │ orchestrator_chat              │ Choose the right tool for page edits       │
 └────────────────────────────────┴────────────────────────────────────────────┘
 ```
+
+Only workspace owners get answers from `site_analytics` and `page_insights`.
 
 If only `list_brands` and `edit_brand_design` are available, the account authorized **My brands** instead of a workspace. Skip the tool table and tell the user this connection can list their brands and edit a brand's design.
 

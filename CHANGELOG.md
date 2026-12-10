@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.13.0] - 2026-12-10
+
+### Added
+
+- Help command MCP tool table now includes `site_analytics` and `page_insights`, with a note that only workspace owners get answers from them
+- README now documents site analytics and page insights, links between language workspaces, structured data, the search engine choice before a first publish, and blog imports hidden from search engines
+
+### Changed
+
+- Main `landingrabbit` skill now mentions site traffic, page insights, structured data, and language versions in its workflows
+- README MCP server summary now mentions site analytics
+
 ## [2.12.0] - 2026-12-04
 
 ### Added
@@ -228,7 +240,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[unreleased]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.12.0...HEAD
+[unreleased]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.13.0...HEAD
+[2.13.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.12.0...v2.13.0
 [2.12.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.11.1...v2.12.0
 [2.11.1]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.11.0...v2.11.1
 [2.11.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.10.0...v2.11.0
