@@ -61,6 +61,7 @@ For each section, use markdown-native structure like this:
 - Eyebrow: `[eyebrow]: ...`
 - Icon (for `collection` + `boxes-icons` items): `[icon]: ...` (leave empty when user should pick icons in UI)
 - Smallprint: `[smallprint]: ...`
+- Lead (custom sections): wrap its rich text in `[lead]` … `[/lead]`. Everything inside, including multiple paragraphs, line breaks, lists and links, belongs to one lead item. `[lead]: ...` is also accepted as an inline shorthand.
 - Section or item title: `#`, `##`, `###`
 - Description/body: plain markdown paragraphs
 - CTA links: one per line (each on its own line), e.g.:
@@ -1139,6 +1140,7 @@ Free-form prose that doesn't fit a structured type — "About us", "Our story", 
 - `eyebrow`
 - `h1`, `h2`, `h3`
 - `text`
+- `lead`: rich text with its own style, slightly larger than text by default. Place it anywhere in a custom section. Wrap the whole lead in `[lead]` … `[/lead]`; paragraph breaks inside the block stay within the same lead item. `[lead]: ...` is also accepted as an inline shorthand.
 - `smallprint`
 - `blockquote`: Markdown `>` quote
 - `code`: fenced code block shown as-is. Tag it with the actual language (`html`, `css`, `javascript`, `typescript`, `json`, `bash`) to syntax-highlight it. For plain text or anything that isn't one of those languages, label the fence with a phrase like `code block text` so a human reading the markdown recognizes it as a code block; it renders as plain monospace. A fenced `<iframe>` renders instead — see Embed.
@@ -1161,6 +1163,12 @@ Inside `[boxes]` and `[testimonials]`, a `[Video: Name](url)` line is dropped on
 [eyebrow]: Our approach
 
 # Build momentum, not bottlenecks
+
+[lead]
+Turn your next idea into a page that helps readers take the first step.
+
+Keep several paragraphs together when they share the lead style.
+[/lead]
 
 ## Why we built LandingRabbit
 

@@ -54,6 +54,7 @@ If MCP tools are available, also output this table:
 │ manage_categories              │ List, create, or delete categories         │
 │ manage_collections             │ List or create collections, such as a blog │
 │ manage_redirects               │ List, create, or delete site redirects     │
+│ edit_navigation_footer         │ Edit the site navigation and footer        │
 │ get_page_content               │ Read a page's sections before editing      │
 │ edit_page_content              │ Edit sections and page content             │
 │ edit_page_styles               │ Edit visual styles and layouts             │
