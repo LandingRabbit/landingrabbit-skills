@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.15.0] - 2026-12-17
+
+### Added
+
+- Help command MCP tool table now includes `manage_forms`, the Ask AI visitor question tools (`list_visitor_question_gaps`, `answer_visitor_question_gap`, `link_page_to_visitor_question_gap`, `dismiss_visitor_question_gap`), and the new website setup tools (`start_new_workspace_setup`, `design_new_website`, `create_new_workspace`, `update_new_workspace_business_profile`, `inspect_brand_website`, `record_homepage_design`, `get_page_structure_guide`, `record_homepage_plan`, `get_section_writing_guide`, `record_workspace_design_review`)
+- Help command now notes that a **Create website** connection runs only the three setup tools until the workspace exists
+- Main `landingrabbit` skill now offers new website setup in the chat when the connection has no workspace
+- README now documents new website setup in the chat, forms, and Ask AI visitor question cards
+
+### Changed
+
+- Help command tables now have a wider first column, so the longest tool names fit
+- Main `landingrabbit` skill now mentions forms and Ask AI visitor questions in its workflows
+- README MCP server summary now names forms
+
 ## [2.14.0] - 2026-12-14
 
 ### Added
@@ -254,7 +269,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[unreleased]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.14.0...HEAD
+[unreleased]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.15.0...HEAD
+[2.15.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.14.0...v2.15.0
 [2.14.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.13.0...v2.14.0
 [2.13.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.12.0...v2.13.0
 [2.12.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.11.1...v2.12.0
