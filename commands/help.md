@@ -60,6 +60,7 @@ If MCP tools are available, also output this table:
 │ manage_redirects                      │ List, create, or delete site redirects     │
 │ edit_navigation_footer                │ Edit the site navigation and footer        │
 │ manage_forms                          │ List, create, or edit workspace forms      │
+│ manage_llms_txt                       │ Edit the site's llms.txt for AI tools      │
 │ get_page_content                      │ Read a page's sections before editing      │
 │ edit_page_content                     │ Edit sections and page content             │
 │ edit_page_styles                      │ Edit visual styles and layouts             │

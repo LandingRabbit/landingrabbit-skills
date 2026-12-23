@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.16.0] - 2026-12-23
+
+### Added
+
+- Help command MCP tool table now includes `manage_llms_txt`
+- Page format skill now documents `[smallprint-row]` rows of small print items with icons
+- README now documents the site's llms.txt, small print rows, exact style values, website-wide looks, Google Fonts, and navigation and footer looks
+
+### Changed
+
+- Main `landingrabbit` skill now mentions the site's llms.txt in its edit option
+- README now explains that page structured data can replace default fields, and that Claude asks before a style change only when you want one section changed
+- README MCP server summary now names the site's llms.txt
+
 ## [2.15.0] - 2026-12-17
 
 ### Added
@@ -269,7 +283,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[unreleased]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.15.0...HEAD
+[unreleased]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.16.0...HEAD
+[2.16.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.15.0...v2.16.0
 [2.15.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.14.0...v2.15.0
 [2.14.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.13.0...v2.14.0
 [2.13.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.12.0...v2.13.0

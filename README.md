@@ -9,7 +9,7 @@ AI skills for formatting landing page copy into [LandingRabbit](https://landingr
 | `landingrabbit` (skill)  | Main entry point — guides you through creating, editing, or managing pages           |
 | `page-format` (skill)    | Converts landing page copy into structured markdown that LandingRabbit can parse     |
 | `help` (command)         | Lists all available skills and MCP tools with connection status                      |
-| LandingRabbit MCP server | Connects to the LandingRabbit API via OAuth so Claude can manage pages, templates, styles, custom layouts, the site navigation and footer, forms, tags, categories, and collections directly, and read site analytics |
+| LandingRabbit MCP server | Connects to the LandingRabbit API via OAuth so Claude can manage pages, templates, styles, custom layouts, the site navigation and footer, forms, the site's llms.txt, tags, categories, and collections directly, and read site analytics |
 
 ### Supported section types
 
@@ -36,6 +36,7 @@ Sections use markdown-native structure:
 - Eyebrow: `[eyebrow]: ...`
 - Icon (collection `boxes-icons`): `[icon]: ...`
 - Smallprint: `[smallprint]: ...`
+- Small print row: `[smallprint-row]` … `[/smallprint-row]`, one item per line, each with an optional `:icon:` at its start
 - Titles: `#`, `##`, `###`
 - Body: plain markdown paragraphs
 - CTAs: `[Label](url)` — one per line
@@ -177,11 +178,13 @@ Claude can also inspect workspace pages, look up a specific page by slug, update
 
 Claude can search what your pages say: every mention of a word or phrase, or every section about a topic, across published pages, drafts, navigation, and footer. It can then fix the exact fields it found and publish without overwriting newer work. Claude can also list, create, and delete the redirects of your live site, for example after a site migration. After you confirm, a redirect can also replace a published collection, and the pages of that collection stay as drafts.
 
-Claude can also edit the site navigation and footer: links, dropdown groups, buttons, footer link groups and text, small print, social links, and logos. Claude can make the navigation hide while visitors scroll, add a second logo for dark pages, and give one page its own navigation look. Claude reads the navigation or footer before each change, so a change that someone saved after that read is never lost. The live site shows the change after Claude publishes any page on the site.
+Claude can also edit the site navigation and footer: links, dropdown groups, buttons, footer link groups and text, small print, social links, and logos. Claude can make the navigation hide while visitors scroll, add a second logo for dark pages, and give one page its own navigation look. Claude reads the navigation or footer before each change, so a change that someone saved after that read is never lost. The live site shows the change after Claude publishes any page on the site. Claude can also read and change the colors, fonts, and spacing of the navigation and footer.
 
 Claude can list, create, and edit your forms: fields, looks, and what visitors see after they send the form. Claude puts a form on a page as an embed, and every submission reaches the Forms inbox in LandingRabbit. A saved form change also reaches the published pages that show the form, after an automatic rebuild. Claude asks you before it turns on email notifications or adds an address.
 
-In a site whose languages are separate workspaces, Claude can link the same page or collection across the language workspaces that your connection covers. Search engines then find every language version. When structured data is on in the site settings, Claude can add your own schema.org markup to a page. That markup can also add fields to the markup that the site generates, such as the LinkedIn profile of an article's author. Claude tells you which of your fields the generated markup already sets. Claude can also choose whether the pages of a collection get the article, blog post, news article, or web page type.
+Claude can also read, replace, or remove your site's llms.txt: a public plain-text file that tells AI tools such as ChatGPT and Claude what your site is about and which pages matter. The live site serves it at /llms.txt, and each language site has its own file. Claude reads the file before each change, so a change that someone saved after that read is never lost.
+
+In a site whose languages are separate workspaces, Claude can link the same page or collection across the language workspaces that your connection covers. Search engines then find every language version. When structured data is on in the site settings, Claude can add your own schema.org markup to a page. Every page gets default markup from the site. Your markup can add fields to it or change them, such as the LinkedIn profile of an article's author or the organization's address. Your field replaces the default field of the same name on that page, and Claude tells you which default fields you replaced. Claude can also choose whether the pages of a collection get the article, blog post, news article, or web page type.
 
 When you move a blog from another platform, such as WordPress, Ghost, or Webflow, Claude can import the posts you exported. Each post becomes a draft or a published page. Imported posts are hidden from search engines unless you choose otherwise. Its items keep their source order: headings, lists, tables, images, embeds, code blocks, eyebrows, bylines, button rows, logos, and highlighted boxes. A post can also hold `[faq]`, `[boxes]`, `[testimonials]`, and `[steps]` blocks in the page format, and each block becomes one list. Claude uploads each image once and saves its alt text as the image description in the media library. That alt text replaces the description that the same image already has.
 
@@ -197,7 +200,7 @@ Workspace owners can ask Claude about site traffic, with the same numbers as the
 
 When a section should look better but the exact change is not decided yet, Claude can open the section as it renders, draft a few design options, show you each option as desktop and mobile images, and apply the one you pick. Nothing is written to the page until you choose.
 
-Claude can change the look of one card, or of one small card inside a card. When the change would affect the brand's look or a Style that other sections use, Claude first asks whether to change every section or a copy for this section.
+Claude reads a section's style values and sets the exact values it needs. Claude can change the look of one card, or of one small card inside a card, and it can change a look on the whole website, such as every button or every heading. Claude can also use any font from Google Fonts. A Style is shared, so a change to it reaches every section that uses it. When you want only one section changed, Claude asks whether to change every section that uses the Style or to give this section its own Style. A style change shows at once in the editor and in previews, and visitors see it after the next publish of any page.
 
 Claude can also list a page's versions and edit one specific version instead of the default edit target.
 

@@ -61,6 +61,7 @@ For each section, use markdown-native structure like this:
 - Eyebrow: `[eyebrow]: ...`
 - Icon (for `collection` + `boxes-icons` items): `[icon]: ...` (leave empty when user should pick icons in UI)
 - Smallprint: `[smallprint]: ...`
+- Several short smallprint items in one row: `[smallprint-row]` … `[/smallprint-row]`, one item per line, each with an optional icon as `:word:` at its start
 - Lead (custom sections): wrap its rich text in `[lead]` … `[/lead]`. Everything inside, including multiple paragraphs, line breaks, lists and links, belongs to one lead item. `[lead]: ...` is also accepted as an inline shorthand.
 - Section or item title: `#`, `##`, `###`
 - Description/body: plain markdown paragraphs
@@ -96,6 +97,16 @@ In any description or subtitle field, start a line with one of these markers to 
 - `:word: Text` - a custom icon by one word, e.g. `:rocket: Build faster`. The word resolves to a matching icon if there's a confident match; otherwise it renders as a plain dot.
 
 Mix marker types and regular paragraphs in the same field. Consecutive lines with the same marker become one list.
+
+**Example - three smallprint items in one row:**
+
+```markdown
+[smallprint-row]
+:check: Trusted by 200 customers
+:lock: Your data stays private
+:headset: 24/7 support
+[/smallprint-row]
+```
 
 **Example - hero description with success bullets:**
 
@@ -325,7 +336,7 @@ Open with the primary promise, context, and next action.
 - `h2`, `h3`
 - `description`
 - `ctas`
-- `smallprint`
+- `smallprint` (one line, or several items in one row with `[smallprint-row]`)
 - Image: `![Alt text](url)` - renders in the image slot
 - Embed: fenced `html` block with `<iframe>` - renders in the embed slot
 
@@ -1103,7 +1114,7 @@ Call-to-action section — a focused conversion block, often closing a page but 
 - `h2`, `h3`
 - `description`
 - `ctas`
-- `smallprint`
+- `smallprint` (one line, or several items in one row with `[smallprint-row]`)
 - Image: `![Alt text](url)` - renders in the embed-layout media slot
 - Embed: fenced `html` block with `<iframe>` - renders in the embed-layout media slot
 
@@ -1141,7 +1152,7 @@ Free-form prose that doesn't fit a structured type — "About us", "Our story", 
 - `h1`, `h2`, `h3`
 - `text`
 - `lead`: rich text with its own style, slightly larger than text by default. Place it anywhere in a custom section. Wrap the whole lead in `[lead]` … `[/lead]`; paragraph breaks inside the block stay within the same lead item. `[lead]: ...` is also accepted as an inline shorthand.
-- `smallprint`
+- `smallprint` (one line, or several items in one row with `[smallprint-row]`)
 - `blockquote`: Markdown `>` quote
 - `code`: fenced code block shown as-is. Tag it with the actual language (`html`, `css`, `javascript`, `typescript`, `json`, `bash`) to syntax-highlight it. For plain text or anything that isn't one of those languages, label the fence with a phrase like `code block text` so a human reading the markdown recognizes it as a code block; it renders as plain monospace. A fenced `<iframe>` renders instead — see Embed.
 - `highlight`: callout box — wrap inner lines in `[highlight]` … `[/highlight]` (eyebrow, `##`/`###`, text, smallprint, CTA links; no nested image)
