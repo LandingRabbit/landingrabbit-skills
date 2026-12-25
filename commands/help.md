@@ -53,7 +53,7 @@ If MCP tools are available, also output this table:
 │ content_gaps                          │ Find winnable search topics and page ideas │
 │ site_analytics                        │ Read site traffic and visitor numbers      │
 │ page_insights                         │ See what to fix on pages, based on traffic │
-│ update_page_metadata                  │ Batch update page SEO metadata             │
+│ update_page_metadata                  │ Rename pages, batch update SEO metadata    │
 │ manage_tags                           │ List, create, or delete workspace tags     │
 │ manage_categories                     │ List, create, or delete categories         │
 │ manage_collections                    │ List or create collections, such as a blog │
@@ -61,6 +61,7 @@ If MCP tools are available, also output this table:
 │ edit_navigation_footer                │ Edit the site navigation and footer        │
 │ manage_forms                          │ List, create, or edit workspace forms      │
 │ manage_llms_txt                       │ Edit the site's llms.txt for AI tools      │
+│ manage_brand_knowledge                │ Edit brand tone, value proposition, notes  │
 │ get_page_content                      │ Read a page's sections before editing      │
 │ edit_page_content                     │ Edit sections and page content             │
 │ edit_page_styles                      │ Edit visual styles and layouts             │

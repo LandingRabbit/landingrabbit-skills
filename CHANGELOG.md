@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.17.0] - 2026-12-25
+
+### Added
+
+- Help command MCP tool table now includes `manage_brand_knowledge`
+- README now documents the brand's tone of voice, value proposition, and saved materials, and the names and suggested addresses of new pages
+
+### Changed
+
+- Help command now says that `update_page_metadata` can rename pages
+- Main `landingrabbit` skill now mentions the brand's tone of voice, value proposition, and saved materials, and page names, in its edit option
+- README MCP server summary now names what LandingRabbit knows about your brand
+
 ## [2.16.0] - 2026-12-23
 
 ### Added
@@ -283,7 +296,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[unreleased]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.16.0...HEAD
+[unreleased]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.17.0...HEAD
+[2.17.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.16.0...v2.17.0
 [2.16.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.15.0...v2.16.0
 [2.15.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.14.0...v2.15.0
 [2.14.0]: https://github.com/landingrabbit/landingrabbit-skills/compare/v2.13.0...v2.14.0
